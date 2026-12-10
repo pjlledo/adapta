@@ -1,0 +1,8 @@
+{
+  // Despliegue de la app como Worker de Cloudflare (sitio estático).
+  // El nombre debe coincidir con el del Worker «adapta» en Cloudflare.
+  // En Workers Builds: comando de compilación «npm run build»; la carpeta dist se publica.
+  "name": "adapta",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./dist" }
+}
