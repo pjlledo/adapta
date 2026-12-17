@@ -4,5 +4,7 @@
   // En Workers Builds: comando de compilación «npm run build»; la carpeta dist se publica.
   "name": "adapta",
   "compatibility_date": "2026-10-01",
+  // Versiones de prueba de cada rama o PR (npx wrangler preview); el bloque puede ir vacío.
+  "previews": {},
   "assets": { "directory": "./dist" }
 }

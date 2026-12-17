@@ -16,8 +16,10 @@ dist/
 .env.*
 *.log
 
-# Configuración local de Claude Code
-.claude/
+# Configuración local de Claude Code (se comparten los ajustes y los hooks del repo)
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
 
 # Encargo original (documento de trabajo, no se publica)
 SPEC_orienteca_adapta.md
