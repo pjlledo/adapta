@@ -128,8 +128,7 @@
                 {
                   "type": "object",
                   "required": [
-                    "id",
-                    "valor"
+                    "id"
                   ],
                   "additionalProperties": false,
                   "properties": {
@@ -144,6 +143,9 @@
                         "boolean",
                         "array"
                       ]
+                    },
+                    "clave": {
+                      "type": "boolean"
                     }
                   }
                 }

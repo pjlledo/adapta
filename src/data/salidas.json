@@ -83,12 +83,21 @@
   ],
   "formatos": [
     {
-      "id": "docx",
+      "id": "en_respuesta",
       "nivel_minimo": "avanzado",
       "por_defecto": true,
+      "etiqueta": "Documento con formato dentro de la respuesta",
+      "fragmento_prompt": "Escribe el documento adaptado completo dentro de tu respuesta, con formato (títulos, negrita, listas y tablas), listo para copiar en Word o Google Docs.",
+      "omite_alternativa": true,
+      "revisar": true
+    },
+    {
+      "id": "docx",
+      "nivel_minimo": "avanzado",
+      "por_defecto": false,
       "etiqueta": "Archivo Word (.docx) descargable",
       "fragmento_prompt": "Entrega el documento adaptado como archivo de Word (.docx) descargable y editable.",
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "pdf",
@@ -96,19 +105,10 @@
       "por_defecto": false,
       "etiqueta": "Archivo PDF descargable",
       "fragmento_prompt": "Entrega el documento adaptado como archivo PDF descargable, listo para imprimir.",
-      "revisar": false
-    },
-    {
-      "id": "en_respuesta",
-      "nivel_minimo": "avanzado",
-      "por_defecto": false,
-      "etiqueta": "Documento con formato dentro de la respuesta",
-      "fragmento_prompt": "Entrega el documento adaptado dentro de la respuesta, con formato, listo para copiar en un procesador de textos.",
-      "omite_alternativa": true,
-      "revisar": false
+      "revisar": true
     }
   ],
-  "alternativa_sin_archivos": "Si no puedes generar archivos descargables, entrega el documento completo dentro de la respuesta, con títulos, numeración y marcas de maquetación, listo para copiar en un procesador de textos.",
+  "alternativa_sin_archivos": "Si no puedes crear el archivo, no lo describas ni inventes un enlace: escribe el documento completo dentro de tu respuesta.",
   "maquetacion_fija": [
     "Cabecera con líneas en blanco para el nombre y la fecha, sin rellenar.",
     "Numeración clara de los ejercicios."
@@ -119,9 +119,15 @@
   },
   "textos_prompt": {
     "etapa_sin_curso": "Educación Infantil y Primaria",
-    "barreras": "Barreras previsibles:",
+    "barreras": "Barreras:",
     "barreras_personalizado": "Barreras observadas:",
-    "estrategias": "Estrategias:",
-    "maquetacion": "Maquetación del documento:"
+    "maquetacion": "Maquetación:"
+  },
+  "max_medidas_clave": 4,
+  "ejemplo": {
+    "id": "ejemplo",
+    "nivel_minimo": "basico",
+    "texto": "Original:\n3. Lee el texto y contesta a las preguntas sobre los animales que aparecen, explicando por qué.\nAdaptado:\n3. **Lee** el texto «Los animales del bosque».\n**Responde** a cada pregunta.\na) ¿Dónde vive la ardilla? Marca con una X: ☐ en un árbol ☐ en el río ☐ en una cueva\nb) ¿Por qué guarda comida? Completa: La ardilla guarda comida porque ______________.\nEste ejemplo muestra el nivel de detalle que espero, no el contenido ni las medidas: adapta cada ejercicio con las medidas de este mensaje.",
+    "revisar": true
   }
 }

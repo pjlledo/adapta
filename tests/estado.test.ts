@@ -48,7 +48,7 @@ test('bajar de nivel restablece las opciones que se ocultan, las cuenta y se pue
   assert.equal(b.adaptacion.id, 'alumno');              // ACIS no existe en Básico: pasa a adecuación personalizada
   assert.equal(b.variables.mantener_criterios, true);
   assert.equal(b.variables.glosario, true);             // vuelve a aplicarse lo derivado del perfil
-  assert.equal(b.formato.id, 'docx');
+  assert.equal(b.formato.id, 'en_respuesta');
   assert.deepEqual(aBasico.config.variables, {});
 
   assert.deepEqual(aAvanzado.anterior, inicial);        // deshacer = recuperar la configuración anterior
@@ -77,7 +77,7 @@ test('un valor guardado de un nivel superior no se cuela en un nivel inferior', 
   assert.equal(r.variables.max_items, null);
   assert.equal(r.variables.mantener_criterios, true);
   assert.ok(!r.salidas.includes('multinivel'));
-  assert.equal(r.formato.id, 'docx');
+  assert.equal(r.formato.id, 'en_respuesta');
   assert.doesNotMatch(componer(c, datos), /TEXTO DEL DOCUMENTO ORIGINAL/);
 });
 

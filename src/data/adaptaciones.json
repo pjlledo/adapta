@@ -7,16 +7,22 @@
     "nombre": "Diseño DUA para todo el grupo-clase",
     "descripcion": "Recomendado. El documento se rediseña para que sea accesible a todo el alumnado del grupo.",
     "titulo_perfiles": "Diversidad presente en el aula",
-    "descripcion_prompt": "diseño universal para todo el grupo-clase (medida de nivel II). Crea un único documento, el mismo para todo el alumnado, que anticipe las barreras descritas más abajo mediante opciones y apoyos disponibles para cualquiera. No crees versiones distintas para alumnos concretos.",
+    "descripcion_prompt": "diseño universal para todo el grupo-clase (medida de nivel II): un único documento, el mismo para todo el alumnado, con opciones y apoyos que anticipen las barreras descritas. No crees versiones para alumnos concretos.",
     "variables_preseleccionadas": [
-      "consigna_por_frase",
+      {
+        "id": "consigna_por_frase",
+        "clave": true
+      },
       "palabras_clave_negrita",
-      "ejemplo_resuelto",
+      {
+        "id": "ejemplo_resuelto",
+        "clave": true
+      },
       "proposito_explicito"
     ],
     "referencia_normativa": "Decreto 104/2018, art. 14; Orden 20/2019.",
     "revisar": true,
-    "intro_perfiles": "En el grupo hay alumnado con las necesidades siguientes. Diseña un único documento que anticipe sus barreras:"
+    "intro_perfiles": "En el grupo hay alumnado con estas necesidades:"
   },
   {
     "id": "alumno",
@@ -30,7 +36,7 @@
     "variables_preseleccionadas": [],
     "referencia_normativa": "Decreto 104/2018, art. 14; Orden 20/2019.",
     "revisar": true,
-    "intro_perfiles": "El alumno o alumna para quien es el documento presenta las necesidades siguientes:"
+    "intro_perfiles": "El alumno o alumna presenta estas necesidades:"
   },
   {
     "id": "acis",
@@ -48,7 +54,7 @@
     "aviso": "Adapta no sugiere ni decide una ACIS. Esta opción solo prepara material para una ACIS que ya existe.",
     "referencia_normativa": "Orden 20/2019, art. 20.",
     "revisar": true,
-    "intro_perfiles": "El alumno o alumna para quien es el documento presenta las necesidades siguientes:",
+    "intro_perfiles": "El alumno o alumna presenta estas necesidades:",
     "al_ocultarse": "alumno"
   }
 ]

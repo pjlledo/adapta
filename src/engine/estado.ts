@@ -72,14 +72,16 @@ function sugerir(
     const id = typeof p === 'string' ? p : p.id;
     const v = variables.get(id);
     if (!v) continue;
-    const valor: Valor = typeof p === 'string' ? true : p.valor;
+    const valor: Valor = typeof p === 'string' || p.valor === undefined ? true : p.valor;
+    const esClave = typeof p !== 'string' && p.clave === true;
     if (!valorValido(v, valor)) continue;
     const previa = sugerencias[id];
     if (previa) {
       previa.valor = fusionar(v, previa.valor, valor);
       if (!previa.origenes.includes(origen)) previa.origenes.push(origen);
+      if (esClave && !previa.clave.includes(origen)) previa.clave.push(origen);
     } else {
-      sugerencias[id] = { valor: Array.isArray(valor) ? [...valor] : valor, origenes: [origen] };
+      sugerencias[id] = { valor: Array.isArray(valor) ? [...valor] : valor, origenes: [origen], clave: esClave ? [origen] : [] };
     }
   }
 }
@@ -150,6 +152,17 @@ export function resolver(config: Config, datos: Datos): Resuelta {
   }
   const activas = datos.variables.filter((v) => estaActiva(v, variables[v.id])).map((v) => v.id);
 
+  // Medidas imprescindibles: las que un perfil o el tipo de adaptación marcan como clave y siguen
+  // activas. Gana la que más perfiles marcan; a igualdad, el orden del catálogo. Si ninguna lo es,
+  // pasan a serlo las activas más sugeridas, para que el prompt siempre empiece por lo principal.
+  const candidatas = datos.variables.filter((v) => activas.includes(v.id) && v.grupo !== 'formato' && !v.seccion_prompt);
+  const peso = (v: Variable) => (sugerencias[v.id]?.clave.length ?? 0) * 100 + (sugerencias[v.id]?.origenes.length ?? 0);
+  const marcadas = candidatas.filter((v) => (sugerencias[v.id]?.clave.length ?? 0) > 0);
+  const base = marcadas.length ? marcadas : candidatas.filter((v) => sugerencias[v.id]);
+  const maxClave = marcadas.length ? datos.salidas.max_medidas_clave : Math.min(3, datos.salidas.max_medidas_clave);
+  const clave = [...base].sort((a, b) => peso(b) - peso(a) || datos.variables.indexOf(a) - datos.variables.indexOf(b))
+    .slice(0, maxClave).sort((a, b) => datos.variables.indexOf(a) - datos.variables.indexOf(b)).map((v) => v.id);
+
   const campos: Record<string, boolean | string | null> = {};
   for (const c of datos.campos) {
     const propio = config.campos[c.id];
@@ -187,7 +200,7 @@ export function resolver(config: Config, datos: Datos): Resuelta {
     datos_personales: detectarDatosPersonales(textosLibres, datos.privacidad.detector).length > 0,
   });
 
-  return { nivel, tipo, adaptacion, curso, ciclo, etapa, perfiles, perfilPersonalizado, sugerencias, variables, activas, campos, salidas, formato, hechos };
+  return { nivel, tipo, adaptacion, curso, ciclo, etapa, perfiles, perfilPersonalizado, sugerencias, variables, activas, clave, campos, salidas, formato, hechos };
 }
 
 export interface CambioNivel {

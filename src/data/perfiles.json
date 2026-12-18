@@ -50,10 +50,19 @@
         "Evita las dobles negaciones."
       ],
       "variables_preseleccionadas": [
-        "consigna_por_frase",
-        "palabras_clave_negrita",
+        {
+          "id": "consigna_por_frase",
+          "clave": true
+        },
+        {
+          "id": "palabras_clave_negrita",
+          "clave": true
+        },
         "glosario",
-        "reducir_escritura",
+        {
+          "id": "reducir_escritura",
+          "clave": true
+        },
         {
           "id": "tipografia",
           "valor": "ampliada"
@@ -68,7 +77,7 @@
         "evitar_dobles_negaciones"
       ],
       "nota_docente": "Las fuentes «para dislexia» son opcionales: su eficacia tiene escasa evidencia.",
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "discalculia",
@@ -93,17 +102,24 @@
       ],
       "variables_preseleccionadas": [
         "consigna_por_frase",
-        "apoyos_visuales",
-        "ejemplo_resuelto",
+        {
+          "id": "apoyos_visuales",
+          "clave": true
+        },
+        {
+          "id": "ejemplo_resuelto",
+          "clave": true
+        },
         {
           "id": "materiales_apoyo",
           "valor": [
             "tablas",
             "recta_numerica"
-          ]
+          ],
+          "clave": true
         }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "tdah",
@@ -129,12 +145,21 @@
         "Evita las consignas que obligan a recordar lo dicho en ejercicios anteriores: repite la instrucción donde haga falta."
       ],
       "variables_preseleccionadas": [
-        "consigna_por_frase",
+        {
+          "id": "consigna_por_frase",
+          "clave": true
+        },
         "palabras_clave_negrita",
-        "checklist_autorregulacion",
-        "una_pregunta_por_bloque"
+        {
+          "id": "checklist_autorregulacion",
+          "clave": true
+        },
+        {
+          "id": "una_pregunta_por_bloque",
+          "clave": true
+        }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "tea",
@@ -158,12 +183,21 @@
         "Evita las preguntas abiertas ambiguas y las consignas implícitas."
       ],
       "variables_preseleccionadas": [
-        "consigna_por_frase",
-        "apoyos_visuales",
-        "ejemplo_resuelto",
+        {
+          "id": "consigna_por_frase",
+          "clave": true
+        },
+        {
+          "id": "apoyos_visuales",
+          "clave": true
+        },
+        {
+          "id": "ejemplo_resuelto",
+          "clave": true
+        },
         "evitar_dobles_negaciones"
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "tdl",
@@ -185,12 +219,21 @@
         "Evita las frases con varias subordinadas encadenadas."
       ],
       "variables_preseleccionadas": [
-        "simplificar_enunciados",
-        "glosario",
+        {
+          "id": "simplificar_enunciados",
+          "clave": true
+        },
+        {
+          "id": "glosario",
+          "clave": true
+        },
         "apoyos_visuales",
-        "plantillas_frase"
+        {
+          "id": "plantillas_frase",
+          "clave": true
+        }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "discapacidad_intelectual",
@@ -214,12 +257,21 @@
         "Evita presentar muchos tipos de tarea distintos en un mismo documento."
       ],
       "variables_preseleccionadas": [
-        "lenguaje_claro",
+        {
+          "id": "lenguaje_claro",
+          "clave": true
+        },
         "consigna_por_frase",
-        "apoyos_visuales",
-        "ejemplo_resuelto"
+        {
+          "id": "apoyos_visuales",
+          "clave": true
+        },
+        {
+          "id": "ejemplo_resuelto",
+          "clave": true
+        }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "ritmo_lento",
@@ -240,10 +292,16 @@
       "evitar": [],
       "variables_preseleccionadas": [
         "consigna_por_frase",
-        "ejemplo_resuelto",
-        "organizador_grafico"
+        {
+          "id": "ejemplo_resuelto",
+          "clave": true
+        },
+        {
+          "id": "organizador_grafico",
+          "clave": true
+        }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "discapacidad_auditiva",
@@ -266,11 +324,17 @@
         "Evita las tareas que solo pueden hacerse escuchando."
       ],
       "variables_preseleccionadas": [
-        "consigna_por_frase",
+        {
+          "id": "consigna_por_frase",
+          "clave": true
+        },
         "glosario",
-        "apoyos_visuales"
+        {
+          "id": "apoyos_visuales",
+          "clave": true
+        }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "discapacidad_visual",
@@ -299,9 +363,12 @@
           "id": "tipografia",
           "valor": "macrotipo"
         },
-        "una_pregunta_por_bloque"
+        {
+          "id": "una_pregunta_por_bloque",
+          "clave": true
+        }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "discapacidad_motora",
@@ -324,7 +391,10 @@
         "Evita las tareas que dependen de la precisión del trazo."
       ],
       "variables_preseleccionadas": [
-        "reducir_escritura",
+        {
+          "id": "reducir_escritura",
+          "clave": true
+        },
         {
           "id": "formatos_respuesta",
           "valor": [
@@ -332,10 +402,11 @@
             "seleccion_multiple",
             "unir",
             "digital"
-          ]
+          ],
+          "clave": true
         }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "altas_capacidades",
@@ -359,12 +430,18 @@
         "No propongas que el alumno o alumna haga de ayudante permanente de sus compañeros."
       ],
       "variables_preseleccionadas": [
-        "eleccion_tareas",
-        "niveles_reto",
+        {
+          "id": "eleccion_tareas",
+          "clave": true
+        },
+        {
+          "id": "niveles_reto",
+          "clave": true
+        },
         "autoevaluacion",
         "proposito_explicito"
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "incorporacion_tardia",
@@ -387,9 +464,18 @@
         "Evita las expresiones coloquiales y las referencias culturales locales sin explicar."
       ],
       "variables_preseleccionadas": [
-        "lenguaje_claro",
-        "glosario",
-        "apoyos_visuales",
+        {
+          "id": "lenguaje_claro",
+          "clave": true
+        },
+        {
+          "id": "glosario",
+          "clave": true
+        },
+        {
+          "id": "apoyos_visuales",
+          "clave": true
+        },
         "plantillas_frase",
         {
           "id": "formatos_respuesta",
@@ -400,7 +486,7 @@
           ]
         }
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "desventaja_socioeducativa",
@@ -445,12 +531,18 @@
         "Evita las advertencias amenazantes y las referencias a suspender o a quedarse sin tiempo."
       ],
       "variables_preseleccionadas": [
-        "ejemplo_resuelto",
-        "ordenar_dificultad",
+        {
+          "id": "ejemplo_resuelto",
+          "clave": true
+        },
+        {
+          "id": "ordenar_dificultad",
+          "clave": true
+        },
         "puntuacion_visible",
         "evitar_dobles_negaciones"
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "conducta",
@@ -472,11 +564,17 @@
         "Evita formular las expectativas en negativo."
       ],
       "variables_preseleccionadas": [
-        "eleccion_tareas",
-        "checklist_autorregulacion",
+        {
+          "id": "eleccion_tareas",
+          "clave": true
+        },
+        {
+          "id": "checklist_autorregulacion",
+          "clave": true
+        },
         "proposito_explicito"
       ],
-      "revisar": false
+      "revisar": true
     },
     {
       "id": "personalizado",

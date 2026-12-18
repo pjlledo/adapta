@@ -11,8 +11,8 @@ const NIVELES = ['basico', 'avanzado', 'experto'];
 // Marcadores que el motor calcula por su cuenta (no vienen de campos.json).
 const MARCADORES_MOTOR = [
   'etapa', 'referencia_documento', 'descripcion_documento', 'tipo_adaptacion_descripcion',
-  'regla_exigencia', 'perfiles', 'medidas_representacion', 'medidas_accion',
-  'medidas_implicacion', 'medidas_evaluacion', 'evitar', 'formato_entrega', 'maquetacion',
+  'regla_exigencia', 'perfiles', 'medidas_clave', 'medidas_resto', 'ejemplo',
+  'evitar', 'formato_entrega', 'maquetacion',
   'alternativa_sin_archivos', 'salidas',
 ];
 // Marcadores de campos.json que no aparecen en la plantilla porque se insertan dentro de otro texto.
@@ -196,7 +196,8 @@ export function comprobacionesCruzadas(d, plantilla) {
       const id = typeof p === 'string' ? p : p.id;
       const v = idVar.get(id);
       if (!v) { err(archivo, `${donde} preselecciona "${id}", que no existe en variables.json`); continue; }
-      if (typeof p === 'string') {
+      if (typeof p !== 'string' && p.clave && (v.grupo === 'formato' || v.seccion_prompt)) err(archivo, `${donde} marca "${id}" como imprescindible, pero es de maquetación o fija`);
+      if (typeof p === 'string' || p.valor === undefined) {
         if (v.tipo_control !== 'checkbox') err(archivo, `${donde} preselecciona "${id}" sin valor, y no es una casilla`);
         continue;
       }

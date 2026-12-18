@@ -53,7 +53,7 @@
   "paso6.titulo": "Qué quieres recibir",
   "paso6.entregables": "La IA te entregará",
   "paso6.formato": "Formato del documento adaptado",
-  "paso6.formato_auto": "Formato automático: archivo Word si la IA puede generarlo; si no, el documento con formato dentro de la respuesta.",
+  "paso6.formato_auto": "Formato automático: el documento con formato dentro de la respuesta de la IA, listo para copiar en Word o Google Docs.",
   "paso6.siempre": "Siempre",
   "panel.titulo": "Tu prompt",
   "panel.palabras": "{n} palabras",
@@ -114,5 +114,6 @@
   "compartir.no_copiado": "No se ha podido copiar el enlace.",
   "compartir.cargado": "Se ha cargado la configuración del enlace.",
   "app.paso": "Paso {n}: {nombre}",
-  "app.paso_hecho": "Paso {n}: {nombre} (completado)"
+  "app.paso_hecho": "Paso {n}: {nombre} (completado)",
+  "paso4.clave": "Imprescindible"
 }

@@ -171,7 +171,8 @@ function paso3(v: Vista, datos: Datos): string {
 
 function chipSugerida(variable: Variable, v: Vista): string {
   const s = v.r.sugerencias[variable.id];
-  return s ? ` <span class="chip sug">${e(t('paso4.sugerida', { origen: s.origenes.join(', ') }))}</span>` : '';
+  const clave = v.r.clave.includes(variable.id) ? ` <span class="chip clave">${e(t('paso4.clave'))}</span>` : '';
+  return clave + (s ? ` <span class="chip sug">${e(t('paso4.sugerida', { origen: s.origenes.join(', ') }))}</span>` : '');
 }
 
 function textoValor(variable: Variable, valor: unknown): string {
@@ -211,7 +212,9 @@ function paso4(v: Vista, datos: Datos): string {
   const esVisible = (x: Variable) => !x.visible_si || evaluar(x.visible_si, v.r.hechos);
 
   if (!nivel.medidas_editables) {
-    const activas = datos.variables.filter((x) => v.r.activas.includes(x.id) && x.grupo !== 'formato');
+    // Imprescindibles primero; después el resto en el orden del catálogo.
+    const activas = datos.variables.filter((x) => v.r.activas.includes(x.id) && !x.siempre_en_prompt)
+      .sort((a, b) => Number(v.r.clave.includes(b.id)) - Number(v.r.clave.includes(a.id)));
     const items = activas.map((x) => {
       const valor = x.tipo_control === 'checkbox' ? '' : `: ${e(textoValor(x, v.r.variables[x.id]))}`;
       return `<li>${icono('check')}<span>${e(x.etiqueta)}${valor}${chipSugerida(x, v)}</span></li>`;

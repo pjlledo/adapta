@@ -46,7 +46,7 @@ export interface Variable extends Elemento {
   fragmento_prompt: string; fragmento_desactivada?: string; incompatible_con: string[];
 }
 
-export type Preseleccion = string | { id: string; valor: Valor };
+export type Preseleccion = string | { id: string; valor?: Valor; clave?: boolean };
 
 export interface Perfil extends Elemento {
   nombre: string; nombre_prompt: string; grupo: string; personalizado?: boolean;
@@ -78,7 +78,9 @@ export interface Formato extends Elemento { por_defecto: boolean; etiqueta: stri
 export interface Salidas {
   entregables: Entregable[]; formatos: Formato[]; alternativa_sin_archivos: string;
   maquetacion_fija: string[]; referencia_documento: { adjunto: string; pegado: string };
-  textos_prompt: { etapa_sin_curso: string; barreras: string; barreras_personalizado: string; estrategias: string; maquetacion: string };
+  textos_prompt: { etapa_sin_curso: string; barreras: string; barreras_personalizado: string; maquetacion: string };
+  max_medidas_clave: number;
+  ejemplo: Elemento & { texto: string };
 }
 
 export interface Accion { tipo: 'cambiar_tipo_material' | 'activar_variable' | 'activar_salida' | 'ir_a_campo'; valor: string; etiqueta: string }
@@ -125,7 +127,7 @@ export interface Config {
   formato: string | null;
 }
 
-export interface Sugerencia { valor: Valor; origenes: string[] }
+export interface Sugerencia { valor: Valor; origenes: string[]; /** Orígenes que la marcan como imprescindible. */ clave: string[] }
 
 /** Configuración resuelta: lo que realmente se aplica en el nivel actual. */
 export interface Resuelta {
@@ -139,6 +141,8 @@ export interface Resuelta {
   variables: Record<string, Valor>;
   /** Medidas activas (distintas de su valor neutro), en el orden del catálogo. */
   activas: string[];
+  /** Medidas imprescindibles, en el orden del catálogo. */
+  clave: string[];
   campos: Record<string, boolean | string | null>;
   salidas: string[];
   formato: Formato;

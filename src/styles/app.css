@@ -135,3 +135,5 @@ body { overflow-x: clip; }
 /* El aviso emergente no debe recibir el foco cuando está oculto */
 .toast.flotante { visibility: hidden; }
 .toast.flotante.show { visibility: visible; }
+/* Medida imprescindible */
+.chip.clave { background: var(--accent); color: var(--accent-ink); }

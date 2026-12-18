@@ -60,8 +60,18 @@ function fragmentoCampo(c: Campo, r: Resuelta, datos: Datos): string {
   }
 }
 
+/** Une frases en una sola, tras dos puntos: «Textos largos.» + «Tareas…» → «textos largos; tareas….» */
+function enLinea(frases: string[]): string {
+  const partes = frases.map((f) => {
+    const sinPunto = f.trim().replace(/\.$/, '');
+    // Pasa a minúscula la inicial salvo en siglas (TEA, DUA…).
+    return /^\p{Lu}\p{Ll}/u.test(sinPunto) ? sinPunto[0].toLowerCase() + sinPunto.slice(1) : sinPunto;
+  });
+  return `${partes.join('; ')}.`;
+}
+
 function vinetas(lineas: string[]): string {
-  return lineas.map((l) => `- ${l}`).join('\n');
+  return lineas.map((l) => (l.startsWith('- ') ? l : `- ${l}`)).join('\n');
 }
 
 /** Quita repeticiones conservando el orden. Compara sin mayúsculas ni espacios sobrantes. */
@@ -94,8 +104,12 @@ function valores(r: Resuelta, datos: Datos): Record<string, string> {
   const referencia = (m.nivel_referencia ?? [])[0] ?? '';
   anadir('tipo_adaptacion_descripcion', r.adaptacion.descripcion_prompt.replace(MARCADOR, (todo, nombre) => (nombre === 'nivel_referencia' ? referencia : todo)));
 
-  // Medidas, en el orden del catálogo y agrupadas por principio DUA.
+  // Medidas: primero las imprescindibles; después el resto y las estrategias de los perfiles,
+  // en el orden del catálogo (que ya va agrupado por principio DUA).
+  const clave = new Set(r.clave);
   const maquetacion: string[] = [];
+  const imprescindibles: string[] = [];
+  const resto: string[] = [];
   for (const v of datos.variables) {
     const texto = fragmentoVariable(v, r.variables[v.id]);
     if (v.seccion_prompt === 'no_cambiar') {
@@ -103,22 +117,20 @@ function valores(r: Resuelta, datos: Datos): Record<string, string> {
     } else if (v.grupo === 'formato') {
       if (texto) maquetacion.push(texto);
     } else if (texto) {
-      anadir(`medidas_${v.grupo}`, `- ${texto}`);
+      (clave.has(v.id) ? imprescindibles : resto).push(texto);
     }
   }
-  anadir('maquetacion', `${t.maquetacion}\n${vinetas([...maquetacion, ...datos.salidas.maquetacion_fija])}`);
+  const vistas = new Set<string>();
+  anadir('medidas_clave', vinetas(sinRepetir(imprescindibles, vistas)));
+  anadir('medidas_resto', vinetas(sinRepetir([...resto, ...r.perfiles.flatMap((p) => p.estrategias_para_ia)], vistas)));
+  anadir('maquetacion', `${t.maquetacion} ${[...maquetacion, ...datos.salidas.maquetacion_fija].join(' ')}`);
+  anadir('ejemplo', datos.salidas.ejemplo.texto);
 
-  // Perfiles: barreras y estrategias, sin repetir estrategias entre perfiles.
-  const estrategiasVistas = new Set<string>();
-  const bloques = r.perfiles.map((p, i) => {
-    const lineas = [`${i + 1}. ${p.nombre_prompt}`];
-    if (p.personalizado) lineas.push(t.barreras_personalizado, vinetas([r.perfilPersonalizado]));
-    else if (p.barreras.length) lineas.push(t.barreras, vinetas(p.barreras));
-    const estrategias = sinRepetir(p.estrategias_para_ia, estrategiasVistas);
-    if (estrategias.length) lineas.push(t.estrategias, vinetas(estrategias));
-    return lineas.join('\n');
-  });
-  if (bloques.length) anadir('perfiles', `${r.adaptacion.intro_perfiles}\n${bloques.join('\n')}`);
+  // Perfiles: una línea por perfil con sus barreras.
+  const lineas = r.perfiles.map((p) => (p.personalizado
+    ? `- ${p.nombre_prompt}. ${t.barreras_personalizado} ${r.perfilPersonalizado}`
+    : `- ${p.nombre_prompt}.${p.barreras.length ? ` ${t.barreras} ${enLinea(p.barreras)}` : ''}`));
+  if (lineas.length) anadir('perfiles', `${r.adaptacion.intro_perfiles}\n${lineas.join('\n')}`);
 
   anadir('evitar', vinetas(sinRepetir(r.perfiles.flatMap((p) => p.evitar))));
 

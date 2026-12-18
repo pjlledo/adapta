@@ -73,12 +73,7 @@
     "valor_defecto": "",
     "marcador": "criterios_a_mantener",
     "fragmento_prompt": "Estos son los criterios de evaluación o saberes básicos que el documento adaptado debe seguir trabajando o evaluando:\n{{valor}}",
-    "fragmento_defecto": "Identifica qué criterios de evaluación y saberes básicos trabaja o evalúa cada ejercicio del documento original y mantenlos en el documento adaptado.",
-    "revisar": false,
-    "defecto_si": {
-      "campo": "mantener_criterios",
-      "igual": true
-    }
+    "revisar": false
   },
   {
     "id": "contexto_grupo",

@@ -89,28 +89,72 @@ test('todas las medidas activadas a la vez dan un prompt coherente', () => {
 
 test('el nivel Básico produce un prompt completo con decisiones automáticas', () => {
   const prompt = componer(config(datos, { adaptacion: 'alumno', tipo_material: 'prueba_escrita', curso: 'pri_3', perfiles: ['dislexia'] }), datos);
-  for (const seccion of ['LO QUE NO PUEDE CAMBIAR', 'DIVERSIDAD QUE DEBE CONTEMPLAR LA ADAPTACIÓN', 'MEDIDAS QUE DEBES APLICAR', 'LO QUE DEBES EVITAR', 'FORMATO DE ENTREGA', 'QUÉ DEBES ENTREGAR, EN ESTE ORDEN']) {
+  for (const seccion of ['LO QUE NO PUEDE CAMBIAR', 'ALUMNADO', 'MEDIDAS IMPRESCINDIBLES', 'OTRAS MEDIDAS, DONDE ENCAJEN', 'EVITA', 'EJEMPLO DEL NIVEL DE DETALLE', 'ENTREGA', 'REGLAS']) {
     assert.ok(prompt.includes(`\n${seccion}\n`), `falta la sección ${seccion}`);
   }
   assert.match(prompt, /una prueba escrita, 3\.º de Educación Primaria/);
   assert.match(prompt, /medida de nivel III/);
   assert.match(prompt, /palabras clave/);                 // medida derivada del perfil
   assert.match(prompt, /cuerpo de letra ampliado/);       // medida de nivel Experto aplicada por el perfil
-  assert.match(prompt, /archivo de Word/);                // formato automático
-  assert.match(prompt, /Si no puedes generar archivos descargables/);
-  assert.match(prompt, /No modifiques los criterios de evaluación/);
+  assert.match(prompt, /dentro de tu respuesta, con formato/); // formato automático
+  assert.doesNotMatch(prompt, /\.docx|inventes un enlace/);       // sin archivo, no hace falta la alternativa
+  assert.match(prompt, /Mantén los criterios de evaluación/);
   assert.match(prompt, /no los reproduzcas y avísame/);   // instrucción de privacidad
   assert.doesNotMatch(prompt, /\nCONTEXTO\n|TEXTO DEL DOCUMENTO ORIGINAL|INFORMACIÓN SOBRE EL DOCUMENTO/);
+  assert.doesNotMatch(prompt, /Identifica qué criterios/);           // ya lo cubre «Mantén los criterios»
 });
 
-test('las secciones vacías desaparecen y las medidas se ordenan por principio DUA', () => {
+test('las secciones vacías desaparecen y las imprescindibles van antes que el resto', () => {
   const sinNada = componer(config(datos, { adaptacion: 'alumno', tipo_material: 'instrumento_evaluacion' }), datos);
-  assert.doesNotMatch(sinNada, /DIVERSIDAD QUE DEBE CONTEMPLAR|MEDIDAS QUE DEBES APLICAR/);
+  assert.doesNotMatch(sinNada, /ALUMNADO|MEDIDAS IMPRESCINDIBLES|OTRAS MEDIDAS/);
 
   const prompt = componer(config(datos, { adaptacion: 'alumno', tipo_material: 'prueba_escrita', curso: 'pri_3', perfiles: ['tdah', 'altas_capacidades'] }), datos);
-  const orden = ['Representación:', 'Acción y expresión:', 'Implicación:', 'Evaluación:'].map((s) => prompt.indexOf(`\n${s}\n`));
-  assert.ok(orden.every((i) => i > 0), 'falta algún principio');
-  assert.deepEqual([...orden].sort((a, b) => a - b), orden);
+  const imprescindibles = prompt.indexOf('\nMEDIDAS IMPRESCINDIBLES\n');
+  const otras = prompt.indexOf('\nOTRAS MEDIDAS, DONDE ENCAJEN\n');
+  assert.ok(imprescindibles > 0 && otras > imprescindibles);
+  // Las medidas que el perfil marca como clave van en la primera lista.
+  const bloque = prompt.slice(imprescindibles, otras);
+  assert.match(bloque, /lista de comprobación/);  // TDAH
+  assert.match(bloque, /niveles de reto/);        // altas capacidades
+});
+
+test('nunca hay más imprescindibles de las permitidas y siempre hay alguna si hay medidas', () => {
+  const max = datos.salidas.max_medidas_clave;
+  const ids = datos.perfiles.perfiles.map((p) => p.id);
+  const r = resolver(config(datos, { nivel: 'experto', adaptacion: 'alumno', tipo_material: 'prueba_escrita', perfiles: ids, perfil_personalizado: 'x' }), datos);
+  assert.equal(r.clave.length, max);
+  for (const id of r.clave) assert.ok(r.activas.includes(id));
+  // Sin perfiles, en grupo, salen las del diseño DUA base.
+  assert.deepEqual(resolver(config(datos, { tipo_material: 'ficha' }), datos).clave, ['consigna_por_frase', 'ejemplo_resuelto']);
+  // Una medida imprescindible desmarcada a mano deja de serlo.
+  const sinChecklist = resolver(config(datos, { nivel: 'avanzado', adaptacion: 'alumno', perfiles: ['tdah'], variables: { checklist_autorregulacion: false } }), datos);
+  assert.ok(!sinChecklist.clave.includes('checklist_autorregulacion'));
+  // Si nada está marcado como clave, se eligen las más sugeridas.
+  const sinClave = resolver(config(datos, { adaptacion: 'alumno', tipo_material: 'ficha', perfiles: ['desventaja_socioeducativa'] }), datos);
+  assert.ok(sinClave.clave.length > 0 && sinClave.clave.length <= 3);
+});
+
+test('el prompt pide un documento completo, sin preguntas y por partes si es largo', () => {
+  for (const c of [{}, { nivel: 'experto' as const, adaptacion: 'alumno', perfiles: ['tea'], formato: 'docx' }]) {
+    const prompt = componer(config(datos, c), datos);
+    assert.match(prompt, /No me hagas preguntas ni pidas confirmación/);
+    assert.match(prompt, /Escribe todos los ejercicios completos/);
+    assert.match(prompt, /Escribe CONTINÚA para seguir/);
+    assert.doesNotMatch(prompt, /pregúntamelo/);
+  }
+});
+
+test('si se pide un archivo, se prohíbe inventar un enlace', () => {
+  const prompt = componer(config(datos, { nivel: 'avanzado', formato: 'docx' }), datos);
+  assert.match(prompt, /archivo de Word/);
+  assert.match(prompt, /no lo describas ni inventes un enlace/);
+});
+
+test('los prompts habituales son más cortos que con la plantilla anterior', () => {
+  const palabras = (c: Partial<Config>) => componer(config(datos, c), datos).split(/\s+/).length;
+  // Valores de referencia de la plantilla anterior: 1022 y 872 palabras.
+  assert.ok(palabras({ tipo_material: 'ficha', curso: 'pri_4', perfiles: ['tdah', 'dislexia'] }) < 1000);
+  assert.ok(palabras({ adaptacion: 'alumno', tipo_material: 'prueba_escrita', curso: 'pri_3', perfiles: ['dislexia'] }) < 850);
 });
 
 test('las estrategias y las medidas de varios perfiles se fusionan sin duplicados', () => {
@@ -125,8 +169,9 @@ test('las estrategias y las medidas de varios perfiles se fusionan sin duplicado
 test('foto o escaneo añade la instrucción de transcribir; el PDF digital no', () => {
   const foto = componer(config(datos, { campos: { tipo_archivo: 'foto' } }), datos);
   const pdf = componer(config(datos, { campos: { tipo_archivo: 'digital' } }), datos);
-  assert.match(foto, /1\. Lee el documento original completo\. Es una foto o un escaneo/);
-  assert.match(pdf, /1\. Lee el documento original completo\.\n/);
+  assert.match(foto, /de Educación Primaria\.|sin adaptar: .*\.\nEs una foto o un escaneo/);
+  assert.match(foto, /\nEs una foto o un escaneo: transcribe/);
+  assert.doesNotMatch(pdf, /Es una foto o un escaneo/);
 });
 
 test('el texto pegado solo se usa en Experto y cambia la referencia al documento', () => {
@@ -144,9 +189,9 @@ test('ACIS: usa el nivel de referencia y permite ajustar criterios; fuera de ACI
   const acis = componer(config(datos, base), datos);
   assert.match(acis, /nivel de referencia curricular es 2\.º de Educación Primaria/);
   assert.match(acis, /Ajusta los criterios de evaluación/);
-  assert.doesNotMatch(acis, /No modifiques los criterios|mantenlos en el documento adaptado/);
+  assert.doesNotMatch(acis, /Mantén los criterios/);
   const alumno = componer(config(datos, { ...base, adaptacion: 'alumno' }), datos);
-  assert.match(alumno, /No modifiques los criterios de evaluación/);
+  assert.match(alumno, /Mantén los criterios de evaluación/);
 });
 
 test('el texto del docente se inserta tal cual, aunque parezca un marcador', () => {

@@ -34,7 +34,7 @@ export function comprobarPrompt(prompt: string): void {
 
   const lineas = prompt.split('\n');
   const cabeceras = encabezados(prompt);
-  assert.ok(cabeceras.includes('ROL') && cabeceras.includes('TAREA') && cabeceras.includes('COMPROBACIÓN FINAL'), 'faltan secciones fijas');
+  assert.ok(cabeceras.includes('ROL') && cabeceras.includes('TAREA') && cabeceras.includes('REGLAS'), 'faltan secciones fijas');
   assert.equal(new Set(cabeceras).size, cabeceras.length, 'hay secciones repetidas');
 
   // Ninguna sección ni subtítulo vacío: tras cada encabezado o subtítulo hay contenido.

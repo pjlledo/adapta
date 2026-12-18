@@ -106,7 +106,7 @@
   {
     "id": "tipografia",
     "nivel_minimo": "experto",
-    "grupo": "representacion",
+    "grupo": "formato",
     "principio_dua": "Representación",
     "etiqueta": "Tipografía",
     "ayuda": "Tamaño de letra del documento adaptado. Si varios perfiles piden tamaños distintos, se aplica el mayor.",
@@ -158,7 +158,7 @@
       {
         "valor": "oral",
         "etiqueta": "Respuesta oral",
-        "texto_prompt": "respuesta oral"
+        "texto_prompt": "respuesta oral (señalada con una nota para el docente junto al ejercicio)"
       },
       {
         "valor": "seleccion_multiple",
@@ -194,7 +194,7 @@
     "valor_defecto": [],
     "fragmento_prompt": "Ofrece formatos de respuesta alternativos que evalúen lo mismo, eligiendo en cada ejercicio el más adecuado entre estos: {{valor}}.",
     "incompatible_con": [],
-    "revisar": false
+    "revisar": true
   },
   {
     "id": "reducir_escritura",
@@ -385,10 +385,10 @@
       "campo": "adaptacion",
       "igual": "acis"
     },
-    "fragmento_prompt": "No modifiques los criterios de evaluación, los saberes básicos ni el nivel de exigencia competencial del documento original: cambia la forma de presentar y de responder, no lo que se aprende o se evalúa.",
+    "fragmento_prompt": "Mantén los criterios de evaluación, los saberes básicos y el nivel de exigencia del original: cambia cómo se presenta y cómo se responde, no lo que se aprende o se evalúa.",
     "fragmento_desactivada": "Ajusta los criterios de evaluación y los saberes básicos al nivel de referencia curricular indicado, conforme a la ACIS del alumno o alumna.",
     "incompatible_con": [],
-    "revisar": false
+    "revisar": true
   },
   {
     "id": "ordenar_dificultad",

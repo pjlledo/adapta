@@ -8,7 +8,9 @@
     "alternativa_sin_archivos",
     "maquetacion_fija",
     "referencia_documento",
-    "textos_prompt"
+    "textos_prompt",
+    "max_medidas_clave",
+    "ejemplo"
   ],
   "additionalProperties": false,
   "properties": {
@@ -155,7 +157,6 @@
         "etapa_sin_curso",
         "barreras",
         "barreras_personalizado",
-        "estrategias",
         "maquetacion"
       ],
       "additionalProperties": false,
@@ -172,13 +173,43 @@
           "type": "string",
           "minLength": 1
         },
-        "estrategias": {
-          "type": "string",
-          "minLength": 1
-        },
         "maquetacion": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "max_medidas_clave": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "ejemplo": {
+      "type": "object",
+      "required": [
+        "id",
+        "nivel_minimo",
+        "texto"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "nivel_minimo": {
+          "enum": [
+            "basico",
+            "avanzado",
+            "experto"
+          ]
+        },
+        "texto": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revisar": {
+          "type": "boolean"
         }
       }
     }
