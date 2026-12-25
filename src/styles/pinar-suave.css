@@ -1,0 +1,79 @@
+/* Estilo «Pinar suave» de orienteca para Adapta: colores (claro y oscuro), curvas y títulos en Overpass.
+   Va después de los demás archivos: lo de aquí manda sobre tokens.css. */
+@font-face { font-family: "Overpass"; font-weight: 800; font-display: swap; src: url("./fonts/overpass-latin-800-normal.woff2") format("woff2"); }
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#EDF6FB;--text:#14261D;--muted:#46584E;--border:#97BFD6;--linea:#5E8AA8;--accent:#1F5C86;--accent-hover:#194A6B;--accent-ink:#FFFFFF;--accent-soft:#D8ECF6;--navy:#1A4E72;--sel:#EDF6FB;--grad:#1F5C86;--hero:#BFE0F0;--banda:#BFE0F0;--fuerte:#1F5C86;--claro:#BFE0F0;--sobre:#14261D;--trazo:#1F5C86;--cuna:#1F5C86;--deb:#9A2F16;--deb-soft:#FFF1E9;--ame:#A34708;--ame-soft:#FFDDB8;--for:#17503B;--for-soft:#EDF5F0;--opo:#2F6B50;--opo-soft:#95C2A5;--warn:#7A4B00;--warn-soft:#FFF0CF;--ok:#17503B;--ok-soft:#E3F0E8;--sug:#17503B;--sug-soft:#DDEEE4;--val:#7A4B00;--val-soft:#FFF0CF;--err:#A5231B;--err-soft:#FBE6E3;--shadow:none;--shadow-hi:0 10px 30px rgba(0,0,0,.18);--radius:16px;color-scheme:light}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#040D13;--surface:#071620;--surface-2:#0B1F2E;--text:#F4F1EC;--muted:#BCCDD1;--border:#16405E;--linea:#77A5C0;--accent:#BFE0F0;--accent-hover:#FFFFFF;--accent-ink:#040D13;--accent-soft:#102E43;--navy:#BFE0F0;--sel:#0C2333;--grad:#1F5C86;--hero:#1F5C86;--banda:#1F5C86;--fuerte:#1F5C86;--claro:#BFE0F0;--sobre:#FFFFFF;--trazo:#BFE0F0;--cuna:#11334A;--deb:#FFB69C;--deb-soft:#3D1A10;--ame:#FFCB94;--ame-soft:#43230A;--for:#95C2A5;--for-soft:#12301F;--opo:#B9DBC5;--opo-soft:#1B4431;--warn:#FFCF7A;--warn-soft:#3A2A0C;--ok:#95C2A5;--ok-soft:#12301F;--sug:#A9D5EC;--sug-soft:#12324A;--val:#FFCF7A;--val-soft:#3A2A0C;--err:#FFB1A8;--err-soft:#46160F;--shadow:none;--shadow-hi:0 10px 30px rgba(0,0,0,.18);--radius:16px;color-scheme:dark}}:root[data-theme="dark"]{--bg:#040D13;--surface:#071620;--surface-2:#0B1F2E;--text:#F4F1EC;--muted:#BCCDD1;--border:#16405E;--linea:#77A5C0;--accent:#BFE0F0;--accent-hover:#FFFFFF;--accent-ink:#040D13;--accent-soft:#102E43;--navy:#BFE0F0;--sel:#0C2333;--grad:#1F5C86;--hero:#1F5C86;--banda:#1F5C86;--fuerte:#1F5C86;--claro:#BFE0F0;--sobre:#FFFFFF;--trazo:#BFE0F0;--cuna:#11334A;--deb:#FFB69C;--deb-soft:#3D1A10;--ame:#FFCB94;--ame-soft:#43230A;--for:#95C2A5;--for-soft:#12301F;--opo:#B9DBC5;--opo-soft:#1B4431;--warn:#FFCF7A;--warn-soft:#3A2A0C;--ok:#95C2A5;--ok-soft:#12301F;--sug:#A9D5EC;--sug-soft:#12324A;--val:#FFCF7A;--val-soft:#3A2A0C;--err:#FFB1A8;--err-soft:#46160F;--shadow:none;--shadow-hi:0 10px 30px rgba(0,0,0,.18);--radius:16px;color-scheme:dark}
+/* ---------- Pinar suave: base común ---------- */
+h1,h2,h3,.brand strong,.brandline b,.tb-title strong,.qtext,.opt,.mx .n,.mx .l,.quads b,.dlg-head h2{font-family:"Overpass","Atkinson Hyperlegible",system-ui,sans-serif;font-weight:800}
+h1{letter-spacing:-.01em;line-height:1.08}
+.btn{border-radius:8px;border-width:2px;font-weight:700}
+.btn.primary,.btn.primary:hover{background:var(--accent);color:var(--accent-ink);box-shadow:none;filter:none}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.ghost{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.btn.sm{border-radius:8px}
+.icon,.x{border-radius:8px}
+.card{border:2px solid var(--border);border-radius:16px;box-shadow:none}
+.card::before,.bloque::before,.medida::before{display:none}
+input[type=text],input[type=date],input[type=search],input[type=number],select,textarea,label.field input{border:2px solid var(--linea);border-radius:8px}
+.lang,.langsel,.langsw,.seg{border-radius:8px;border:2px solid var(--accent);background:transparent;padding:0;gap:0;overflow:hidden}
+.lang button,.langsel button,.langsw button,.seg button{border-radius:0;color:var(--accent);min-height:36px;min-width:42px}
+.lang button[aria-pressed="true"],.langsel button[aria-pressed="true"],.langsw button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.chip,.perfil,.atajo,.pill,.dim>summary .pill,.ptabs button{border-radius:8px}
+dialog,.ejpop{border-radius:16px}
+.toast{border-radius:8px}
+.dlg{border-top:0;border-image:none}
+.topbar,.bottombar{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* contorno del logotipo: claro sobre fondo oscuro */
+.logo path[fill="none"]{stroke:var(--trazo)}
+@media print{.topbar,.bottombar{position:static}}
+.item.fuera{opacity:1}.item.fuera:not(.on) .txt,.item.fuera:not(.on) .num{color:var(--muted)}
+/* ---------- Adapta: el material a un lado, el prompt al otro ---------- */
+:root{--radius-btn:8px;--radius-sm:8px;--radius-dlg:16px;--fs-h1:clamp(28px,4.5vw,40px);--fs-h2:22px;--fs-h3:18px}
+.topbar{background:var(--banda);border-bottom:0;color:var(--sobre)}
+.topbar .row{min-height:76px;gap:14px}
+svg.logo{display:block;width:54px;height:54px;background:none;padding:0;border-radius:0}
+.brand strong{font-size:25px;line-height:1.1}.brand span{color:var(--sobre);font-size:15px}
+.topbar .lang,.topbar .btn.ghost{background:var(--surface)}
+.lang button[disabled]{opacity:1;color:var(--muted)}
+.niveles{padding-bottom:0}
+.niveles-seg button .marca{display:none}.niveles-seg button[aria-pressed="true"] .marca{display:block}
+.niveles-seg{grid-template-columns:repeat(3,minmax(0,1fr));border:0;background:transparent;border-radius:0;gap:6px;overflow:visible}
+.niveles-seg button,.niveles-seg button:first-child{border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--banda) 60%,var(--bg));color:var(--text);padding:9px 16px}
+.niveles-seg button strong{font-family:"Overpass",sans-serif;font-weight:800;font-size:17px;color:inherit}
+.niveles-seg button .desc{color:inherit;font-size:13.5px}
+.niveles-seg button:hover{background:color-mix(in srgb,var(--banda) 30%,var(--bg))}
+.niveles-seg button[aria-pressed="true"],.niveles-seg button[aria-pressed="true"]:hover{background:var(--bg);box-shadow:none}
+.niveles-seg button[aria-pressed="true"] strong{color:var(--accent)}
+.niveles-desc{color:var(--sobre);padding-bottom:8px;margin-top:0;order:-1}
+@media (max-width:640px){.niveles{display:flex;flex-direction:column}}
+.pasos-nav{background:var(--bg)!important;border-bottom:2px solid var(--border)}
+.paso .n{border-radius:6px;border-color:var(--linea);color:var(--text)}
+.paso{color:var(--text)}
+.paso[aria-current="step"] .n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.formulario .card{border:0;border-top:2px solid var(--border);border-radius:0;padding:26px 0 8px}
+.formulario>.card:first-child,.formulario>:first-child.card{border-top:0;padding-top:4px}
+.paso-n{border-radius:8px;background:var(--claro);color:#14261D;width:34px;height:34px;font-size:18px}
+.paso-card>h2{font-size:26px}
+.preset{border:2px solid var(--accent);border-radius:12px}
+.preset strong{font-family:"Overpass",sans-serif;font-weight:800;font-size:18px}
+.preset[aria-pressed="true"],.preset:hover{background:var(--accent);color:var(--accent-ink)}
+.preset:hover .preset-desc,.preset[aria-pressed="true"] .preset-desc{color:inherit}
+.perfil-card,.opcion{border:2px solid var(--linea);border-radius:12px}
+.perf-grupo h3,.guardar h3,.bloque-medidas h3{letter-spacing:0;text-transform:none;font-size:18px;color:var(--text)!important}
+.perfil-card details h4{letter-spacing:0;text-transform:none;font-size:14px;color:var(--text)}
+.privacidad,.aviso{border-radius:12px;border-left:0}
+.aviso .tipo{letter-spacing:0;text-transform:none;font-size:14px}
+/* panel del prompt en azul */
+.prompt{background:#1F5C86;color:#fff;border:0;border-radius:16px;--accent:#BFE0F0;--accent-hover:#fff;--accent-ink:#14261D;--muted:#fff;--surface:#1F5C86;--border:#5C8CAD;--linea:#BFE0F0;--surface-2:#1A4F74;--accent-soft:#BFE0F0;--val-soft:#17486A}
+.prompt>header{background:transparent;border-bottom:0;padding:20px 20px 6px}
+.prompt>header h2{text-transform:none;letter-spacing:0;font-size:26px}
+.prompt>header .cnt{color:#fff}
+.prompt-txt{margin:0 20px;padding:14px 16px;background:#17486A;border-radius:12px;font-family:var(--font);font-size:15.5px}
+.prompt-txt .sec{color:#BFE0F0}
+.prompt-txt mark{background:#BFE0F0;color:#14261D}
+.prompt-pie{border-top:0;padding:16px 20px 20px}
+.prompt-pie .btn.primary{min-height:58px;font-size:18px}
+.prompt .btn.ghost{background:transparent;color:#fff;border-color:#BFE0F0}
+.prompt .hint,.prompt .hint.warn{color:#fff}
+.uso .ico{border-radius:8px;color:#14261D}
+.barra-movil{background:var(--bg);border-top:2px solid var(--border);backdrop-filter:none;-webkit-backdrop-filter:none}
+footer.pie{border-top-width:2px}
