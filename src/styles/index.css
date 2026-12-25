@@ -1,4 +1,5 @@
-/* Estilos de la app, en orden: tokens, componentes y disposición. */
+/* Estilos de la app, en orden: tokens, componentes, disposición y estilo de orienteca. */
 @import './tokens.css';
 @import './componentes.css';
 @import './app.css';
+@import './pinar-suave.css';

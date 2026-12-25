@@ -285,7 +285,8 @@ export function iniciar(datos: Datos): void {
     document.body.appendChild(enlace);
     enlace.click();
     enlace.remove();
-    URL.revokeObjectURL(url);
+    // Se libera más tarde: Safari y Firefox pueden no haber leído aún el archivo.
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
   const textoFinal = () => (estado.manual !== null && resolver(estado.config, datos).nivel.edicion_manual ? estado.manual : promptActual);
@@ -339,13 +340,13 @@ export function iniciar(datos: Datos): void {
     ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   function pintarTema(): void {
     const oscuro = temaActual() === 'dark';
-    $tema.setAttribute('aria-pressed', String(oscuro));
     $tema.querySelector('use')?.setAttribute('href', oscuro ? '#i-sun' : '#i-moon');
     const etiqueta = $tema.querySelector('.lbl');
     const texto = t(oscuro ? 'app.tema_claro' : 'app.tema_oscuro');
     if (etiqueta) etiqueta.textContent = texto;
     // En móvil el texto del botón se oculta: el nombre accesible va en aria-label.
     $tema.setAttribute('aria-label', texto);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', oscuro ? '#1F5C86' : '#BFE0F0');
   }
   $tema.addEventListener('click', () => {
     const nuevo: Tema = temaActual() === 'dark' ? 'light' : 'dark';
@@ -356,15 +357,27 @@ export function iniciar(datos: Datos): void {
   const temaGuardado = leerTema();
   if (temaGuardado) document.documentElement.dataset.theme = temaGuardado;
   pintarTema();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', pintarTema);
 
   /* ---------- Configuración recibida por enlace ---------- */
 
-  const compartida = decodificar(location.hash, datos);
-  if (compartida) {
-    estado = { ...estado, config: compartida };
+  function recibirEnlace(): boolean {
+    const compartida = decodificar(location.hash, datos);
+    if (!compartida) return false;
+    estado = { ...estado, config: compartida, manual: null };
     guardarNivel(compartida.nivel);
     history.replaceState(null, '', location.pathname + location.search);
+    return true;
   }
+  const compartida = recibirEnlace();
+  // Enlace pegado en una pestaña que ya tenía Adapta abierta: solo cambia la almohadilla y la página no se recarga.
+  window.addEventListener('hashchange', () => {
+    const anterior = estado;
+    if (!recibirEnlace()) return;
+    pintarNiveles();
+    pintar();
+    avisar(t('compartir.cargado'), () => { estado = anterior; guardarNivel(anterior.config.nivel); pintarNiveles(); pintar(); });
+  });
 
   pintarNiveles();
   pintar();
