@@ -2,7 +2,7 @@
 """Hook PreToolUse «freno de publicación».
 
 Antes de que Claude haga algo que publica o cambia lo que ven los centros,
-pide confirmación a Pedro en lugar de ejecutarlo directamente:
+pide confirmación a la persona responsable en lugar de ejecutarlo directamente:
 
 - git push a main/master, push forzado, o push desde main sin rama explícita
 - fusionar un pull request (gh pr merge, gh api .../merge)
@@ -12,7 +12,7 @@ pide confirmación a Pedro en lugar de ejecutarlo directamente:
 - cualquier comando o edición que mencione orienteca.es en un contexto de
   configuración (DNS, rutas, dominios)
 
-Regla de Pedro: nada se publica en orienteca.es sin su permiso expreso.
+Regla: nada se publica en orienteca.es sin permiso expreso.
 """
 import json
 import os
@@ -29,7 +29,7 @@ def pedir_confirmacion(motivo):
             'hookEventName': 'PreToolUse',
             'permissionDecision': 'ask',
             'permissionDecisionReason': f'Freno de publicación: {motivo}. '
-                                        'Pedro debe confirmarlo antes de seguir.',
+                                        'Hace falta confirmación antes de seguir.',
         }
     }, ensure_ascii=False))
     sys.exit(0)
